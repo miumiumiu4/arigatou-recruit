@@ -1,39 +1,52 @@
-# 業務委託スタッフ募集ページ セットアップ手順
+# 業務委託スタッフ募集ページ（arigatou-recruit）
 
-例え話でいうと、このフォルダは **求人掲示板だけを切り出した「独立店舗」の開店セット** です。
-予約サイト（arigatou-yoyaku）は9月30日で閉まるキャンペーン用ですが、こちらは期限なくずっと掲示しておけます。
+例え話でいうと、このリポジトリは **求人掲示板だけを切り出した「独立店舗」** です。期限なくずっと掲示しておけます。
+
+## 今の状態（2026-11-29 時点）
+
+- 公開の住所：**`https://miumiumiu4.github.io/arigatou-recruit/`**（GitHub Pages・main の一番上）。応募者に案内するURLはこれ1本。
+- 中身：**首都圏**の業務委託スタッフ募集。現場研修担当の方を中心にした紹介ページ＋紹介特典＋面接申込フォーム。
+- 古い採用ページ（arigatou-yoyaku の `recruit.html`）は、このページへ移すだけのページにする予定（arigatou-yoyaku の PR）。
+- 申込の送り先：`index.html` の `CONFIG.GAS_URL` は、**予約サイト（arigatou-yoyaku）と共用の受付係（GAS）**。申込は同じスプレッドシートの「面接申込」シートに記録される。このリポジトリの `Code.gs` は、募集専用に分けたいとき用の控えで、今は使っていない。
 
 ## ファイル構成
 
 | ファイル | 役割 |
 |---|---|
-| `index.html` | 募集ページ本体（YouTube埋め込み＋面接申込フォーム） |
-| `Code.gs` | 面接申込だけを受け付ける受付プログラム（**任意**。予約サイトの受付係をそのまま使う場合は不要） |
+| `index.html` | 募集ページ本体（紹介文・募集要項・紹介特典・面接申込フォーム） |
+| `Code.gs` | 面接申込だけを受け付ける受付プログラム（**任意**。今は使っていない。下の STEP 2 参照） |
+| `tests/gender.test.js` | 応募フォームの単体テスト（`node tests/gender.test.js`。本番には送らない） |
 | `README.md` | この手順書 |
+
+## 応募フォームの項目
+
+| 項目 | 必須 | 記録される場所（「面接申込」シート） |
+|---|---|---|
+| お名前・電話番号・メールアドレス・希望エリア・年齢・面接候補日（第1） | 必須 | それぞれの列 |
+| 性別 | **任意**（空のまま・「答えない」でも送れる） | 「自己PR・質問」列の先頭に【性別】として |
+| 経験・面接候補日（第2・第3）・希望の連絡方法 | 任意 | それぞれの列 |
+| 将来の希望・紹介者のお名前 | 任意 | 「自己PR・質問」列の先頭に【将来の希望】【紹介者】として |
+| 自己PR・ご質問 | 任意 | 「自己PR・質問」列 |
+
+- 専用の列が無い項目（性別・将来の希望・紹介者）は、画面の側で「自己PR・質問」にまとめて送っている。受付係（GAS）は性別を確かめていない（無くても受け付ける）。
+
+## まだ入っていないもの
+
+- 現場研修担当の方の顔写真（`nakada.jpg`）と、対談動画の YouTube ID。決まったら `index.html` のコメントの手順どおりに入れる。
 
 ---
 
-## STEP 1：看板（新しいリポジトリ＋GitHub Pages）　所要 約10分
+## STEP 1：看板（GitHub Pages）の作り方（控え）
 
-1. GitHub右上 **＋ → New repository**
-   - Repository name：`arigatou-recruit`
-   - **Public** を選択 → **Create repository**
-2. 「uploading an existing file」のリンクをクリック → このフォルダの `index.html` `README.md` `Code.gs` をドラッグ＆ドロップ → **Commit changes**
-   （`index.html` はフォルダの外に出して、リポジトリの一番上に置いてください）
-3. リポジトリの **Settings → Pages**
+1. リポジトリの **Settings → Pages**
    - Source：Deploy from a branch ／ Branch：`main` ／ フォルダ：`/ (root)` → Save
-4. 1〜2分待つと、**`https://miumiumiu4.github.io/arigatou-recruit/`** で公開されます。
-   応募者に案内するURLはこれ1本です。
-
-### 貼り替える箇所（必須）
-- `index.html` の `【YouTube動画ID】` を実際の動画IDに差し替える
-  （`https://www.youtube.com/watch?v=XXXXXXXX` の `XXXXXXXX` の部分）
+2. 1〜2分待つと、`https://miumiumiu4.github.io/arigatou-recruit/` で公開されます。
 - GitHub上で編集する場合：ファイルを開く → 鉛筆アイコン → 修正 → Commit changes（数十秒で反映）
 
 ## STEP 2：受付係（面接申込の送り先）　所要 0〜15分
 
 ### そのまま使う（おすすめ・作業なし）
-`index.html` の `CONFIG.GAS_URL` には、予約サイトで使っている受付係のURLが既に入っています。
+`index.html` の `CONFIG.GAS_URL` には、予約サイト（arigatou-yoyaku）と共用の受付係のURLが既に入っています（arigatou-booking の予約ページも同じ受付係に送っています）。
 申込は予約サイトと同じスプレッドシートの **「面接申込」シート** に記録され、確認メールも今までどおり届きます。
 何もしなくて動きます。
 
